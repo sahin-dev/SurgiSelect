@@ -1,0 +1,24 @@
+model BookMark {
+    id String @id @db.ObjectId @default(auto()) @map("_id")
+    user_id   String @db.ObjectId
+    items BookMarkItem[]
+
+    user User  @relation(references: [id], fields: [user_id])
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+    @@map("bookmarks")
+}
+
+model BookMarkItem {
+    id  String @id @db.ObjectId @default(auto()) @map("_id")
+    item_id String @db.ObjectId
+    bookmark_id  String @db.ObjectId
+
+    bookmark  BookMark  @relation(references: [id], fields: [bookmark_id])
+    item Node  @relation(references: [id], fields: [item_id])
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("bookmark_items")
+
+}

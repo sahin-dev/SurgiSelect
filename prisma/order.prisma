@@ -1,0 +1,56 @@
+model Order {
+    id  String @id @db.ObjectId @default(auto()) @map("_id")
+
+    user_id String @db.ObjectId
+    user    User   @relation(fields: [user_id], references: [id])
+
+    order_status OrderStatus @default(pending)
+    payment_method  PaymentMethod
+    payment_status PaymentStatus @default(pending)
+
+    items  OrderItem[]
+
+    billing_address String
+    shipping_address String
+    notes   String?
+
+    delivery_date  DateTime
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+
+    @@map("orders")
+}
+
+model OrderItem {
+    id  String @id @db.ObjectId @default(auto()) @map("_id")
+    order_id String @db.ObjectId
+    order Order @relation(fields: [order_id], references: [id])
+    product_id String
+    product_title String
+    product_image String
+    quantity  Int
+    createdAt  DateTime @default(now())
+    updatedAt  DateTime @updatedAt
+    @@map("order_items")
+}
+
+enum OrderStatus {
+    pending
+    confirmed
+    on_the_way
+    delivered
+    cancelled
+}
+
+enum PaymentMethod {
+    stripe
+    paypal
+    cod
+}
+
+enum PaymentStatus {
+    pending
+    received
+    cancelled
+    refunded
+}

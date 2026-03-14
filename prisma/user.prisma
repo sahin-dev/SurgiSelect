@@ -1,0 +1,28 @@
+model User {
+    id  String @id @default(auto()) @map("_id") @db.ObjectId
+    avatar      String?
+    full_name   String
+    email       String @unique
+    phone       String
+    password    String
+    is_blocked  Boolean @default(false)
+    is_verified Boolean @default(false)
+    is_deleted Boolean @default(false)
+    role UserRole @default(USER)
+
+    otp Int?
+    opt_expired_at  DateTime?
+    otp_verification_token String?
+
+    bookmark_list BookMark[]
+    orders Order[]
+
+    createdAt       DateTime  @default(now())
+    updatedAt       DateTime @updatedAt
+    @@map("users")
+}
+
+enum UserRole {
+    ADMIN
+    USER
+}

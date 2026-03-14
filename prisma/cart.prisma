@@ -1,0 +1,27 @@
+
+model Cart {
+    id      String @id @db.ObjectId @default(auto()) @map("_id")
+    user_id String @db.ObjectId
+    items CartItem[]
+
+    createdAt    DateTime @default(now())
+    updatedAt      DateTime @updatedAt
+
+    @@map("carts")
+}
+
+model CartItem {
+    id      String  @id @db.ObjectId @default(auto()) @map("_id")
+    cart_id String @db.ObjectId
+    item_id String  @db.ObjectId
+    item_title String
+    item_image String
+    quantity Int
+
+    cart  Cart @relation(fields: [cart_id], references: [id])
+    
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("cart_items")
+}

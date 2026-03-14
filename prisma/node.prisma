@@ -1,0 +1,40 @@
+model Node {
+    id        String  @id @default(auto()) @map("_id") @db.ObjectId
+    title     String
+    parent_id String? @db.ObjectId
+
+    type          NodeType
+    bookmark_list BookMarkItem[]
+    product_info  ProductInfo?
+    createdAt     DateTime       @default(now())
+    updatedAt     DateTime       @updatedAt
+
+    @@map("nodes")
+}
+
+model ProductInfo {
+    id                  String  @id @default(auto()) @map("_id") @db.ObjectId
+    product_node_id     String  @unique @db.ObjectId //Must be a product type node
+    title               String?
+    price               Float?
+    discount_percentage Int?
+    discounted_price    Float?
+    description         String?
+    brochure_file_url       String?
+    video_file_url          String?
+    banner_image_url         String?
+
+    product_node Node @relation(references: [id], fields: [product_node_id])
+    
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("products_info")
+}
+
+enum NodeType {
+    SERGERY
+    PRODUCT
+    BODY_PART
+}

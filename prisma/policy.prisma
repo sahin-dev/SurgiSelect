@@ -1,0 +1,20 @@
+
+model SitePolicy {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  type PolicyType
+
+  content String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("site_policy")
+}
+
+
+enum PolicyType {
+  PrivacyPolicy
+  Terms
+  More
+}
